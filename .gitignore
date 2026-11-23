@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+DerivedData/
+
+# Swift Package Manager / Vapor
+.build/
+.swiftpm/
+
+# Secrets
+.env
