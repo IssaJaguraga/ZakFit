@@ -1,3 +1,4 @@
+import JWT
 import NIOSSL
 import Fluent
 import FluentMySQLDriver
@@ -15,6 +16,11 @@ func configure(_ app: Application) async throws {
         password: Environment.get("DATABASE_PASSWORD") ?? "vapor_password",
         database: Environment.get("DATABASE_NAME") ?? "vapor_database"
     ), as: .mysql)
+    
+    guard let jwtSecret = Environment.get("JWT_SECRET") else {
+        fatalError("JWT_SECRET manquant dans le .env")
+    }
+    await app.jwt.keys.add(hmac: HMACKey(from: jwtSecret), digestAlgorithm: .sha256)
     
     app.migrations.add(CreateUser())
     app.migrations.add(CreatePreference())
