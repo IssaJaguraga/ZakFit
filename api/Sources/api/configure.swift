@@ -19,6 +19,8 @@ func configure(_ app: Application) async throws {
     app.migrations.add(CreateUser())
     app.migrations.add(CreatePreference())
     app.migrations.add(CreateUserPreference())
+    app.migrations.add(CreateGoal())
+    app.migrations.add(CreateActivity())
     
     // register routes
     try routes(app)
