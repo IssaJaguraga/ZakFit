@@ -1,4 +1,5 @@
 import Fluent
+import JWT
 import Vapor
 
 func routes(_ app: Application) throws {
@@ -11,4 +12,8 @@ func routes(_ app: Application) throws {
     }
     
     try app.register(collection: AuthController())
+    try app.register(collection: ProfileController())
+    
+    let protected = app.grouped(UserPayload.authenticator(), UserPayload.guardMiddleware())
+    try protected.register(collection: ProfileController())
 }

@@ -2,7 +2,7 @@ import JWT
 import Vapor
 
 // Contenu du token JWT : id de l'utilisateur et date d'expiration.
-struct UserPayload: JWTPayload {
+struct UserPayload: JWTPayload, Authenticatable {
     var sub: SubjectClaim
     var exp: ExpirationClaim
 
