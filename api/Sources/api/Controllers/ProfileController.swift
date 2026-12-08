@@ -1,4 +1,5 @@
 import Fluent
+import SQLKit
 import Vapor
 
 struct ProfileController: RouteCollection {
@@ -12,9 +13,12 @@ struct ProfileController: RouteCollection {
     }
 
     func getProfile(req: Request) async throws -> ProfileDTO {
-        guard let user = try await User.find(req.userID(), on: req.db) else {
+        let userID = try req.userID()
+        guard let user = try await User.find(userID, on: req.db) else {
             throw Abort(.notFound)
         }
+        let reminderTime = try await getReminderTime(userID: userID, req: req)
+
         return ProfileDTO(
             lastname: user.lastname,
             firstname: user.firstname,
@@ -24,7 +28,8 @@ struct ProfileController: RouteCollection {
             height: try user.height.map { try Encryption.decrypt($0) }.flatMap { Double($0) },
             weight: try user.weight.map { try Encryption.decrypt($0) }.flatMap { Double($0) },
             healthGoal: user.healthGoal,
-            activityLevel: user.activityLevel
+            activityLevel: user.activityLevel,
+            reminderTime: reminderTime
         )
     }
 
@@ -54,10 +59,11 @@ struct ProfileController: RouteCollection {
         user.healthGoal = dto.healthGoal
         user.activityLevel = dto.activityLevel
         try await user.save(on: req.db)
+        try await updateReminderTime(dto.reminderTime, userID: user.requireID(), req: req)
 
         return .ok
     }
-    
+
     func updatePassword(req: Request) async throws -> HTTPStatus {
         try PasswordDTO.validate(content: req)
         let dto = try req.content.decode(PasswordDTO.self)
@@ -70,7 +76,7 @@ struct ProfileController: RouteCollection {
 
         return .ok
     }
-    
+
     func getUserPreferences(req: Request) async throws -> [PreferenceDTO] {
         let userID = try req.userID()
         let userPreferences = try await UserPreference.query(on: req.db)
@@ -96,5 +102,32 @@ struct ProfileController: RouteCollection {
         }
 
         return .ok
+    }
+
+    private func getReminderTime(userID: UUID, req: Request) async throws -> String {
+        guard let sql = req.db as? any SQLDatabase else {
+            throw Abort(.internalServerError)
+        }
+        let query: SQLQueryString = """
+            SELECT TIME_FORMAT(reminder_time_user, '%H:%i') AS reminder_time
+            FROM user
+            WHERE id_user = \(bind: userID)
+            """
+        guard let row = try await sql.raw(query).first() else {
+            throw Abort(.notFound)
+        }
+        return try row.decode(column: "reminder_time", as: String.self)
+    }
+
+    private func updateReminderTime(_ reminderTime: String, userID: UUID, req: Request) async throws {
+        guard let sql = req.db as? any SQLDatabase else {
+            throw Abort(.internalServerError)
+        }
+        let query: SQLQueryString = """
+            UPDATE user
+            SET reminder_time_user = \(bind: reminderTime)
+            WHERE id_user = \(bind: userID)
+            """
+        try await sql.raw(query).run()
     }
 }
