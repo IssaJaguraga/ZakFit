@@ -6,6 +6,7 @@ struct ProfileController: RouteCollection {
         let profile = routes.grouped("profile")
         profile.get(use: getProfile)
         profile.put(use: updateProfile)
+        profile.put("password", use: updatePassword)
     }
 
     func getProfile(req: Request) async throws -> ProfileDTO {
@@ -50,6 +51,19 @@ struct ProfileController: RouteCollection {
         user.weight = try dto.weight.map { try Encryption.encrypt(String($0)) }
         user.healthGoal = dto.healthGoal
         user.activityLevel = dto.activityLevel
+        try await user.save(on: req.db)
+
+        return .ok
+    }
+    
+    func updatePassword(req: Request) async throws -> HTTPStatus {
+        try PasswordDTO.validate(content: req)
+        let dto = try req.content.decode(PasswordDTO.self)
+        guard let user = try await User.find(req.userID(), on: req.db) else {
+            throw Abort(.notFound)
+        }
+
+        user.password = try Bcrypt.hash(dto.password)
         try await user.save(on: req.db)
 
         return .ok
