@@ -7,6 +7,8 @@ struct ProfileController: RouteCollection {
         profile.get(use: getProfile)
         profile.put(use: updateProfile)
         profile.put("password", use: updatePassword)
+        profile.get("preferences", use: getUserPreferences)
+        profile.put("preferences", use: updateUserPreferences)
     }
 
     func getProfile(req: Request) async throws -> ProfileDTO {
@@ -65,6 +67,33 @@ struct ProfileController: RouteCollection {
 
         user.password = try Bcrypt.hash(dto.password)
         try await user.save(on: req.db)
+
+        return .ok
+    }
+    
+    func getUserPreferences(req: Request) async throws -> [PreferenceDTO] {
+        let userID = try req.userID()
+        let userPreferences = try await UserPreference.query(on: req.db)
+            .filter(\.$user.$id == userID)
+            .with(\.$preference)
+            .all()
+        return try userPreferences.map {
+            PreferenceDTO(id: try $0.preference.requireID(), name: $0.preference.name)
+        }
+    }
+
+    func updateUserPreferences(req: Request) async throws -> HTTPStatus {
+        let dto = try req.content.decode(UserPreferencesDTO.self)
+        let userID = try req.userID()
+
+        try await UserPreference.query(on: req.db)
+            .filter(\.$user.$id == userID)
+            .delete()
+
+        for preferenceID in dto.preferenceIDs {
+            let userPreference = UserPreference(userID: userID, preferenceID: preferenceID)
+            try await userPreference.save(on: req.db)
+        }
 
         return .ok
     }
