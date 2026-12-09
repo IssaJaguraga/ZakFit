@@ -25,7 +25,7 @@ struct ProfileController: RouteCollection {
             email: user.email,
             birthdate: try user.birthdate.map { try Encryption.decrypt($0) },
             gender: try user.gender.map { try Encryption.decrypt($0) },
-            height: try user.height.map { try Encryption.decrypt($0) }.flatMap { Double($0) },
+            height: try user.height.map { try Encryption.decrypt($0) }.flatMap { Int($0) },
             weight: try user.weight.map { try Encryption.decrypt($0) }.flatMap { Double($0) },
             healthGoal: user.healthGoal,
             activityLevel: user.activityLevel,
@@ -36,6 +36,10 @@ struct ProfileController: RouteCollection {
     func updateProfile(req: Request) async throws -> HTTPStatus {
         try ProfileDTO.validate(content: req)
         let dto = try req.content.decode(ProfileDTO.self)
+        let today = Date().formatted(.iso8601.year().month().day())
+        if let birthdate = dto.birthdate, birthdate > today {
+            throw Abort(.badRequest, reason: "La date de naissance ne peut pas être dans le futur")
+        }
         guard let user = try await User.find(req.userID(), on: req.db) else {
             throw Abort(.notFound)
         }
@@ -91,6 +95,13 @@ struct ProfileController: RouteCollection {
     func updateUserPreferences(req: Request) async throws -> HTTPStatus {
         let dto = try req.content.decode(UserPreferencesDTO.self)
         let userID = try req.userID()
+        
+        let knownCount = try await Preference.query(on: req.db)
+            .filter(\.$id ~~ dto.preferenceIDs)
+            .count()
+        if knownCount != dto.preferenceIDs.count {
+            throw Abort(.badRequest, reason: "Préférence inconnue")
+        }
 
         try await UserPreference.query(on: req.db)
             .filter(\.$user.$id == userID)
