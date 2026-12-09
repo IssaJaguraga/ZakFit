@@ -16,4 +16,5 @@ func routes(_ app: Application) throws {
     let protected = app.grouped(UserPayload.authenticator(), UserPayload.guardMiddleware())
     try protected.register(collection: ProfileController())
     try protected.register(collection: PreferenceController())
+    try protected.register(collection: GoalController())
 }
