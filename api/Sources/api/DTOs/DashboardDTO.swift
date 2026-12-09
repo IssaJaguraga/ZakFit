@@ -10,6 +10,7 @@ struct DashboardDTO: Content {
     let activityMinutes: Int
     let caloriesBurned: Int
     let minutesGoal: Int?
+    let activityTypeGoal: String?
     let caloriesBurnedGoal: Int?
     let message: String
 }
