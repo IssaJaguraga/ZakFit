@@ -36,9 +36,11 @@ struct ProfileController: RouteCollection {
     func updateProfile(req: Request) async throws -> HTTPStatus {
         try ProfileDTO.validate(content: req)
         let dto = try req.content.decode(ProfileDTO.self)
-        let today = Date().formatted(.iso8601.year().month().day())
-        if let birthdate = dto.birthdate, birthdate > today {
-            throw Abort(.badRequest, reason: "La date de naissance ne peut pas être dans le futur")
+        if let birthdate = dto.birthdate {
+            let date = try Date(day: birthdate)
+            if date > Date() {
+                throw Abort(.badRequest, reason: "La date de naissance ne peut pas être dans le futur")
+            }
         }
         guard let user = try await User.find(req.userID(), on: req.db) else {
             throw Abort(.notFound)
