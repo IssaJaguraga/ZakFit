@@ -10,10 +10,10 @@ struct CreateFoodDTO: Content, Validatable {
 
     static func validations(_ validations: inout Validations) {
         validations.add("name", as: String.self, is: .count(1...100))
-        validations.add("calories", as: Double.self, is: .range(0...99999.9))
-        validations.add("proteins", as: Double.self, is: .range(0...99999.9))
-        validations.add("carbs", as: Double.self, is: .range(0...99999.9))
-        validations.add("fats", as: Double.self, is: .range(0...99999.9))
-        validations.add("unitWeight", as: Double?.self, is: .nil || .range(0.1...99999.9), required: false)
+        validations.add("calories", as: Double.self, is: .range(0...900))
+        validations.add("proteins", as: Double.self, is: .range(0...100))
+        validations.add("carbs", as: Double.self, is: .range(0...100))
+        validations.add("fats", as: Double.self, is: .range(0...100))
+        validations.add("unitWeight", as: Double?.self, is: .nil || .range(0.1...1000), required: false)
     }
 }

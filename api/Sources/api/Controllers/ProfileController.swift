@@ -36,9 +36,11 @@ struct ProfileController: RouteCollection {
     func updateProfile(req: Request) async throws -> HTTPStatus {
         try ProfileDTO.validate(content: req)
         let dto = try req.content.decode(ProfileDTO.self)
-        let today = Date().formatted(.iso8601.year().month().day())
-        if let birthdate = dto.birthdate, birthdate > today {
-            throw Abort(.badRequest, reason: "La date de naissance ne peut pas être dans le futur")
+        if let birthdate = dto.birthdate {
+            let date = try Date(day: birthdate)
+            if date > Date() {
+                throw Abort(.badRequest, reason: "La date de naissance ne peut pas être dans le futur")
+            }
         }
         guard let user = try await User.find(req.userID(), on: req.db) else {
             throw Abort(.notFound)
@@ -95,7 +97,11 @@ struct ProfileController: RouteCollection {
     func updateUserPreferences(req: Request) async throws -> HTTPStatus {
         let dto = try req.content.decode(UserPreferencesDTO.self)
         let userID = try req.userID()
-        
+
+        if Set(dto.preferenceIDs).count != dto.preferenceIDs.count {
+            throw Abort(.badRequest, reason: "Une préférence ne peut être choisie qu'une fois")
+        }
+
         let knownCount = try await Preference.query(on: req.db)
             .filter(\.$id ~~ dto.preferenceIDs)
             .count()
@@ -103,13 +109,14 @@ struct ProfileController: RouteCollection {
             throw Abort(.badRequest, reason: "Préférence inconnue")
         }
 
-        try await UserPreference.query(on: req.db)
-            .filter(\.$user.$id == userID)
-            .delete()
-
-        for preferenceID in dto.preferenceIDs {
-            let userPreference = UserPreference(userID: userID, preferenceID: preferenceID)
-            try await userPreference.save(on: req.db)
+        try await req.db.transaction { database in
+            try await UserPreference.query(on: database)
+                .filter(\.$user.$id == userID)
+                .delete()
+            for preferenceID in dto.preferenceIDs {
+                let userPreference = UserPreference(userID: userID, preferenceID: preferenceID)
+                try await userPreference.save(on: database)
+            }
         }
 
         return .ok

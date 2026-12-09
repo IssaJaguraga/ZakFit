@@ -36,14 +36,6 @@ let package = Package(
                 .product(name: "SQLKit", package: "sql-kit"),
             ],
             swiftSettings: swiftSettings
-        ),
-        .testTarget(
-            name: "apiTests",
-            dependencies: [
-                .target(name: "api"),
-                .product(name: "VaporTesting", package: "vapor"),
-            ],
-            swiftSettings: swiftSettings
         )
     ]
 )

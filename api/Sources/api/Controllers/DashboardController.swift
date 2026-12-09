@@ -32,7 +32,10 @@ struct DashboardController: RouteCollection {
         var activityMinutes = 0
         var caloriesBurned = 0
         for activity in activities {
-            activityMinutes += activity.duration
+            // Sans type choisi dans l'objectif, toutes les activités comptent
+            if goal?.activityType == nil || activity.type == goal?.activityType {
+                activityMinutes += activity.duration
+            }
             caloriesBurned += activity.caloriesBurned ?? 0
         }
 
@@ -48,6 +51,7 @@ struct DashboardController: RouteCollection {
             activityMinutes: activityMinutes,
             caloriesBurned: caloriesBurned,
             minutesGoal: goal?.dailyMinutes,
+            activityTypeGoal: goal?.activityType,
             caloriesBurnedGoal: goal?.caloriesBurned,
             message: makeMessage(
                 consumed: consumed.calories,
