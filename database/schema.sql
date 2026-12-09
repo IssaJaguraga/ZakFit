@@ -1,4 +1,5 @@
 -- ZakFit : création de la base (MySQL 8, InnoDB, utf8mb4)
+SET NAMES utf8mb4;
 CREATE DATABASE IF NOT EXISTS `zakfit` CHARACTER SET utf8mb4;
 USE `zakfit`;
 

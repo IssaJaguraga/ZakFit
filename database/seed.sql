@@ -1,5 +1,6 @@
 -- ZakFit : données fictives pour tester (à lancer après schema.sql)
 -- Comptes de test : issa@zakfit.fr et sarah@zakfit.fr, mot de passe : Password123
+SET NAMES utf8mb4;
 -- Les ids sont des UUID convertis en binaire (16 octets), comme les stocke Vapor.
 -- Taille, poids, date de naissance et sexe sont laissés vides : ils sont chiffrés par l'API,
 -- donc à remplir depuis l'écran Profil de l'app.
