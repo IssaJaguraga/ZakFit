@@ -9,6 +9,6 @@ struct CreateActivityDTO: Content, Validatable {
     static func validations(_ validations: inout Validations) {
         validations.add("type", as: String.self, is: .in("cardio", "musculation", "natation", "marche"))
         validations.add("duration", as: Int.self, is: .range(1...1440))
-        validations.add("caloriesBurned", as: Int?.self, is: .nil || .range(0...99999), required: false)
+        validations.add("caloriesBurned", as: Int?.self, is: .nil || .range(0...5000), required: false)
     }
 }

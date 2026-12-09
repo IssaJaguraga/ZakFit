@@ -69,17 +69,20 @@ struct MealController: RouteCollection {
               food.$user.id == nil || food.$user.id == userID else {
             throw Abort(.badRequest, reason: "Aliment inconnu")
         }
-        guard item.quantity >= 0.1 && item.quantity <= 99999.9 else {
-            throw Abort(.badRequest, reason: "La quantité doit être supérieure à 0")
-        }
         guard item.unit == "g" || item.unit == "unité" else {
             throw Abort(.badRequest, reason: "L'unité doit être g ou unité")
+        }
+        if item.unit == "g" && (item.quantity < 0.1 || item.quantity > 2000) {
+            throw Abort(.badRequest, reason: "La quantité doit être comprise entre 0.1 et 2000 g")
+        }
+        if item.unit == "unité" && (item.quantity < 0.1 || item.quantity > 30) {
+            throw Abort(.badRequest, reason: "La quantité doit être comprise entre 0.1 et 30 unités")
         }
         if item.unit == "unité" && food.unitWeight == nil {
             throw Abort(.badRequest, reason: "\(food.name) ne se compte pas en unités")
         }
     }
-    
+
     private func makeMealDTO(_ meal: Meal) throws -> MealDTO {
         let foods = meal.mealFoods.sorted { $0.food.name < $1.food.name }.map {
             MealFoodDTO(
