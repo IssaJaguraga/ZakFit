@@ -17,4 +17,5 @@ func routes(_ app: Application) throws {
     try protected.register(collection: ProfileController())
     try protected.register(collection: PreferenceController())
     try protected.register(collection: GoalController())
+    try protected.register(collection: ActivityController())
 }
