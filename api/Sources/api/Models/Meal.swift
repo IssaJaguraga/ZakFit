@@ -8,6 +8,7 @@ final class Meal: Model, @unchecked Sendable {
     @Parent(key: "user_id_meal") var user: User
     @Field(key: "type_meal") var type: String
     @Field(key: "date_meal") var date: Date
+    @Children(for: \.$meal) var mealFoods: [MealFood]
 
     init() {}
 
