@@ -37,8 +37,9 @@ struct APIService {
             throw APIError(message: "Réponse invalide du serveur")
         }
 
-        if httpResponse.statusCode == 401 {
+        if httpResponse.statusCode == 401 && KeychainService.read() != nil {
             SessionViewModel.shared.logout()
+            throw APIError(message: "Ta session a expiré, reconnecte-toi.")
         }
         guard (200...299).contains(httpResponse.statusCode) else {
             let error = try? JSONDecoder().decode(ErrorResponse.self, from: data)

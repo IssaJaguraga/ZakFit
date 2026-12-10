@@ -1,0 +1,12 @@
+import Foundation
+
+extension Date {
+    var dayText: String {
+        formatted(Date.ISO8601FormatStyle(timeZone: .current).year().month().day())
+    }
+
+    var longText: String {
+        let text = formatted(.dateTime.weekday(.wide).day().month(.wide).year().locale(Locale(identifier: "fr_FR")))
+        return text.prefix(1).uppercased() + text.dropFirst()
+    }
+}
