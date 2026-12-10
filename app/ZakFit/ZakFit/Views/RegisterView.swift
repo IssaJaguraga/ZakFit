@@ -12,7 +12,7 @@ struct RegisterView: View {
                     .scaledToFit()
                     .frame(height: 80)
                     .frame(maxWidth: .infinity)
-                    .padding(.bottom, 16)
+                    .padding(.bottom, 18)
 
                 Text("Inscription")
                     .font(.title)
