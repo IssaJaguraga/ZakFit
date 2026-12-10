@@ -1,21 +1,14 @@
-//
-//  ContentView.swift
-//  ZakFit
-//
-//  Created by Issa on 10/12/2026.
-//
-
 import SwiftUI
 
 struct ContentView: View {
+    private let session = SessionViewModel.shared
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        if session.isLoggedIn {
+            Text("Tableau de bord")
+        } else {
+            Text("Connexion")
         }
-        .padding()
     }
 }
 
