@@ -5,10 +5,7 @@ struct ContentView: View {
 
     var body: some View {
         if session.isLoggedIn {
-            Text("Tableau de bord")
-            Button("Se déconnecter") {
-                session.logout()
-            }
+            TabBarView()
         } else {
             NavigationStack {
                 LoginView()
