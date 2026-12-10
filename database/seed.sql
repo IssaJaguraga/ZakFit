@@ -30,7 +30,7 @@ INSERT INTO `food` (`id_food`,`user_id_food`,`name_food`,`calories_food`,`protei
 (UNHEX(REPLACE('b4b22b49-7273-5382-8b1b-f5c32b2bd914','-','')),NULL,'Poulet rôti',165,31,0,3.6,NULL),
 (UNHEX(REPLACE('c9b8cb3b-7a02-52c6-a0d9-cb017769e34a','-','')),NULL,'Riz blanc cuit',130,2.7,28,0.3,NULL),
 (UNHEX(REPLACE('9c6b7c4e-6f71-5aa4-bd22-f4062fa424f8','-','')),NULL,'Pâtes cuites',158,5.8,31,0.9,NULL),
-(UNHEX(REPLACE('897d8431-0394-595b-bcde-73516f950bef','-','')),NULL,'Œuf',155,13,1.1,11,50),
+(UNHEX(REPLACE('897d8431-0394-595b-bcde-73516f950bef','-','')),NULL,'Oeuf',155,13,1.1,11,50),
 (UNHEX(REPLACE('6c30bda4-10a2-5bdb-a625-5c1bdf5f3709','-','')),NULL,'Pain blanc',265,9,49,3.2,30),
 (UNHEX(REPLACE('ab4184a6-983e-5961-8b45-a6571fb0c478','-','')),NULL,'Pomme',52,0.3,14,0.2,150),
 (UNHEX(REPLACE('80702494-06ce-5302-b961-2be560bc1e6d','-','')),NULL,'Banane',89,1.1,23,0.3,120),
