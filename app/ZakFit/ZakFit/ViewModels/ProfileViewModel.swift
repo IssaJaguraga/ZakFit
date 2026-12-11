@@ -25,8 +25,12 @@ final class ProfileViewModel {
     var message: String?
     var errorMessage: String?
     var isLoading = false
+    private var isLoaded = false
 
     func load() async {
+        if isLoaded {
+            return
+        }
         do {
             let profile: Profile = try await APIService.request("GET", "/profile")
             lastname = profile.lastname
@@ -46,6 +50,7 @@ final class ProfileViewModel {
             preferences = try await APIService.request("GET", "/preferences")
             let mine: [Preference] = try await APIService.request("GET", "/profile/preferences")
             selectedPreferences = Set(mine.map { $0.id })
+            isLoaded = true
         } catch let error as APIError {
             errorMessage = error.message
         } catch {
@@ -62,6 +67,7 @@ final class ProfileViewModel {
     }
 
     func save() async {
+        email = email.trimmingCharacters(in: .whitespaces)
         message = nil
         errorMessage = nil
 

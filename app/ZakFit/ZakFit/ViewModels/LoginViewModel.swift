@@ -5,11 +5,14 @@ import Observation
 final class LoginViewModel {
     var email = ""
     var password = ""
+    var message: String?
     var emailError: String?
     var passwordError: String?
     var isLoading = false
 
     func login() async {
+        email = email.trimmingCharacters(in: .whitespaces)
+        message = nil
         emailError = nil
         passwordError = nil
 

@@ -113,7 +113,7 @@ struct DashboardView: View {
                     Text(dashboard.minutesGoal.map { "\(dashboard.activityMinutes) / \($0) min" } ?? "\(dashboard.activityMinutes) min")
                         .font(.title3)
                         .bold()
-                    Text("Minutes actives")
+                    Text(dashboard.activityTypeGoal.map { "Minutes de \($0)" } ?? "Minutes actives")
                         .font(.caption)
                 }
                 Spacer()

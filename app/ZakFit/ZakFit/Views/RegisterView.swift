@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct RegisterView: View {
+    let onRegister: (String) -> Void
+
     @State private var viewModel = RegisterViewModel()
     @Environment(\.dismiss) private var dismiss
 
@@ -35,6 +37,7 @@ struct RegisterView: View {
                 PrimaryButton(title: "Créer mon compte") {
                     Task {
                         if await viewModel.register() {
+                            onRegister(viewModel.email)
                             dismiss()
                         }
                     }
@@ -59,6 +62,6 @@ struct RegisterView: View {
 
 #Preview {
     NavigationStack {
-        RegisterView()
+        RegisterView { _ in }
     }
 }
