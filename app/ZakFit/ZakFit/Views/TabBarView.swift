@@ -10,7 +10,7 @@ struct TabBarView: View {
                 MealsView()
             }
             Tab("Activités", systemImage: "figure.run") {
-                Text("Activités")
+                ActivitiesView()
             }
             Tab("Historique", systemImage: "clock") {
                 Text("Historique")
