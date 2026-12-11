@@ -16,11 +16,11 @@ let package = Package(
         // 🔵 Non-blocking, event-driven networking for Swift. Used for custom executors
         .package(url: "https://github.com/apple/swift-nio.git", from: "2.101.0"),
         // 🔑 JWT pour l'authentification.
-        .package(url: "https://github.com/vapor/jwt.git", from: "5.0.0"),
+        .package(url: "https://github.com/vapor/jwt.git", from: "5.2.0"),
         // 🧾 Requêtes SQL écrites à la main.
         .package(url: "https://github.com/vapor/sql-kit.git", from: "3.0.0"),
         // 🔒 Chiffrement AES des données sensibles.
-        .package(url: "https://github.com/apple/swift-crypto.git", from: "3.0.0"),
+        .package(url: "https://github.com/apple/swift-crypto.git", "3.0.0"..<"6.0.0"),
     ],
     targets: [
         .executableTarget(
