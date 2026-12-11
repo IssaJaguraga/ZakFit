@@ -40,6 +40,7 @@ struct CreateFoodView: View {
                 PrimaryButton(title: "Créer l'aliment") {
                     Task {
                         if let food = await viewModel.create() {
+                            // L'aliment créé est ajouté directement au repas en cours
                             onCreate(food)
                             dismiss()
                         }

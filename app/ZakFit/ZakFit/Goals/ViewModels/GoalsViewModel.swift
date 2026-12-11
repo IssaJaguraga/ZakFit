@@ -39,6 +39,7 @@ final class GoalsViewModel {
             sessionCalories = goal.sessionCalories.map { String($0) } ?? ""
             activityType = goal.activityType ?? ""
         } catch let error as APIError {
+            // Un nouvel utilisateur n'a pas encore d'objectif, ce n'est pas une erreur
             if error.message != "Aucun objectif défini" {
                 errorMessage = error.message
             }
@@ -71,6 +72,7 @@ final class GoalsViewModel {
             }
             try await APIService.send("PUT", "/goals", body: goal)
             message = "Objectifs enregistrés"
+            // On recharge pour afficher les calories calculées en mode automatique
             await load()
         } catch let error as APIError {
             errorMessage = error.message

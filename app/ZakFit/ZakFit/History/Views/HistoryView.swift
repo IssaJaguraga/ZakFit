@@ -137,6 +137,7 @@ struct HistoryView: View {
             }
             .chartForegroundStyleScale(["Consommées": Color.accentColor, "Brûlées": Color.gray])
             .frame(height: 200)
+            // Dates du graphique toujours en français
             .environment(\.locale, Locale(identifier: "fr_FR"))
         }
         .cardStyle()

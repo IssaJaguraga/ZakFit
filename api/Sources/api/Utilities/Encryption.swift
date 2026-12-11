@@ -1,6 +1,7 @@
 import Crypto
 import Vapor
 
+// Chiffre et déchiffre les données sensibles du profil
 enum Encryption {
     static func encrypt(_ value: String) throws -> String {
         let box = try AES.GCM.seal(Data(value.utf8), using: key())

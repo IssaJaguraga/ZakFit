@@ -112,6 +112,7 @@ struct AddMealView: View {
             }
             .padding(24)
         }
+        // Relance la recherche à chaque lettre tapée
         .task(id: viewModel.search) {
             await viewModel.searchFoods()
         }

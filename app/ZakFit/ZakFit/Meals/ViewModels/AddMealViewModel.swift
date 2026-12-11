@@ -12,6 +12,7 @@ final class AddMealViewModel {
     var errorMessage: String?
     var isLoading = false
 
+    // Même calcul que l'API, pour que le total affiché soit celui qui sera enregistré
     var total: Nutrition {
         var calories = 0.0
         var proteins = 0.0

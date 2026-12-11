@@ -1,10 +1,12 @@
 import Foundation
 import Security
 
+// Le token est enregistré dans le trousseau d'iOS, qui le protège
 struct KeychainService {
     private static let account = "token"
 
     static func save(_ token: String) {
+        // On supprime l'ancien token avant d'enregistrer le nouveau
         delete()
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,

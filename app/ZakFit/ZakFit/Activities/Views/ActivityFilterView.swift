@@ -12,6 +12,7 @@ struct ActivityFilterView: View {
 
             Text("Période")
                 .font(.headline)
+            // 6 jours avant aujourd'hui, donc 7 jours en tout (et 30 pour le mois)
             HStack {
                 OptionButton(title: "Toutes", isSelected: viewModel.periodDays == nil) { viewModel.periodDays = nil }
                 OptionButton(title: "Cette semaine", isSelected: viewModel.periodDays == 6) { viewModel.periodDays = 6 }

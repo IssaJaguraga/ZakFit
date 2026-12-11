@@ -25,6 +25,7 @@ final class ProfileViewModel {
     var message: String?
     var errorMessage: String?
     var isLoading = false
+    // On charge le profil une seule fois, pour ne pas effacer ce que l'utilisateur est en train de modifier
     private var isLoaded = false
 
     func load() async {
@@ -131,6 +132,7 @@ final class ProfileViewModel {
         return Calendar.current.date(bySettingHour: parts[0], minute: parts[1], second: 0, of: Date()) ?? Date()
     }
 
+    // L'API attend l'heure au format 18:00
     private func timeText(_ date: Date) -> String {
         let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
         return String(format: "%02d:%02d", parts.hour ?? 0, parts.minute ?? 0)

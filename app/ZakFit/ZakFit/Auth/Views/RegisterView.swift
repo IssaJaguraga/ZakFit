@@ -37,6 +37,7 @@ struct RegisterView: View {
                 PrimaryButton(title: "Créer mon compte") {
                     Task {
                         if await viewModel.register() {
+                            // Après l'inscription, on renvoie l'email à l'écran de connexion pour le préremplir
                             onRegister(viewModel.email)
                             dismiss()
                         }

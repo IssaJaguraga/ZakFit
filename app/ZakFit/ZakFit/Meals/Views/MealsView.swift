@@ -62,6 +62,7 @@ struct MealsView: View {
             await viewModel.load()
         }
         .sheet(isPresented: $isAddingMeal, onDismiss: {
+            // Le repas est enregistré aujourd'hui, donc on revient sur aujourd'hui pour le voir
             viewModel.date = Date()
             Task { await viewModel.load() }
         }) {
