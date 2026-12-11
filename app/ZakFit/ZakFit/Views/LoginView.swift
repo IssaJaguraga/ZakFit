@@ -17,6 +17,11 @@ struct LoginView: View {
                 .bold()
                 .foregroundStyle(.titleGray)
 
+            if let message = viewModel.message {
+                Text(message)
+                    .foregroundStyle(.green)
+            }
+
             InputField(icon: "envelope", placeholder: "Adresse e-mail", text: $viewModel.email, error: viewModel.emailError)
                 .keyboardType(.emailAddress)
                 .textInputAutocapitalization(.never)
@@ -32,7 +37,10 @@ struct LoginView: View {
             HStack {
                 Text("Pas encore de compte ?")
                 NavigationLink("S'inscrire") {
-                    RegisterView()
+                    RegisterView { email in
+                        viewModel.email = email
+                        viewModel.message = "Compte créé, tu peux te connecter"
+                    }
                 }
                 .fontWeight(.semibold)
             }

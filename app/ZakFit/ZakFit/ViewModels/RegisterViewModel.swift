@@ -17,6 +17,7 @@ final class RegisterViewModel {
     var isLoading = false
 
     func register() async -> Bool {
+        email = email.trimmingCharacters(in: .whitespaces)
         lastnameError = nil
         firstnameError = nil
         emailError = nil
