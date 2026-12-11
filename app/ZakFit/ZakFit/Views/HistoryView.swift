@@ -54,7 +54,7 @@ struct HistoryView: View {
 
                     if let history = viewModel.history {
                         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 12) {
-                            summaryValue("\(Int(history.caloriesConsumed))", label: "kcal consommées", highlighted: true)
+                            summaryValue("\(Int(history.caloriesConsumed.rounded()))", label: "kcal consommées", highlighted: true)
                             summaryValue("\(history.caloriesBurned)", label: "kcal brûlées")
                             summaryValue("\(history.activityCount)", label: "Entraînements")
                             summaryValue("\(history.mealCount)", label: "Repas")
@@ -73,7 +73,7 @@ struct HistoryView: View {
                                 HStack {
                                     VStack(alignment: .leading) {
                                         Text(viewModel.dayText(day))
-                                        Text("\(Int(day.caloriesConsumed)) kcal consommées · \(day.caloriesBurned) kcal brûlées")
+                                        Text("\(Int(day.caloriesConsumed.rounded())) kcal consommées · \(day.caloriesBurned) kcal brûlées")
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
                                     }

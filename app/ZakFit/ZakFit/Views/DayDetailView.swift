@@ -18,7 +18,7 @@ struct DayDetailView: View {
                 if let dayMeals = viewModel.dayMeals {
                     HStack {
                         VStack(alignment: .leading) {
-                            Text("\(Int(dayMeals.total.calories))")
+                            Text("\(Int(dayMeals.total.calories.rounded()))")
                                 .font(.title2)
                                 .bold()
                                 .foregroundStyle(Color.accentColor)
@@ -36,6 +36,8 @@ struct DayDetailView: View {
                     }
                     .cardStyle()
 
+                    NutritionTotalCard(title: "Total du jour", nutrition: dayMeals.total)
+
                     Text("Repas")
                         .font(.headline)
                     if dayMeals.meals.isEmpty {
@@ -48,7 +50,7 @@ struct DayDetailView: View {
                                 Text(meal.type.firstCapitalized)
                                     .font(.headline)
                                 Spacer()
-                                Text("\(Int(meal.total.calories)) kcal")
+                                Text("\(Int(meal.total.calories.rounded())) kcal")
                             }
                             ForEach(meal.foods, id: \.foodID) { food in
                                 Text("\(food.name) · \(food.quantity.formatted()) \(food.unit)")

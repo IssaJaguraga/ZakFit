@@ -43,7 +43,7 @@ struct DashboardView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Calories du jour")
                     .font(.headline)
-                Text(Int(dashboard.consumed.calories).formatted())
+                Text(Int(dashboard.consumed.calories.rounded()).formatted())
                     .font(.largeTitle)
                     .bold()
                 if let goal = dashboard.caloriesGoal {
@@ -89,9 +89,9 @@ struct DashboardView: View {
                 Text(title)
                 Spacer()
                 if let goal {
-                    Text("\(Int(value)) / \(Int(goal)) g")
+                    Text("\(Int(value.rounded())) / \(Int(goal.rounded())) g")
                 } else {
-                    Text("\(Int(value)) g")
+                    Text("\(Int(value.rounded())) g")
                 }
             }
             .font(.subheadline)
