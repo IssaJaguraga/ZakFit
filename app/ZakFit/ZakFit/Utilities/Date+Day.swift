@@ -14,4 +14,11 @@ extension Date {
         let text = formatted(.dateTime.weekday(.abbreviated).day().month(.wide).year().locale(Locale(identifier: "fr_FR")))
         return text.prefix(1).uppercased() + text.dropFirst()
     }
+    
+    init?(dayText: String) {
+        guard let date = try? Date(dayText, strategy: Date.ISO8601FormatStyle(timeZone: .current).year().month().day()) else {
+            return nil
+        }
+        self = date
+    }
 }
