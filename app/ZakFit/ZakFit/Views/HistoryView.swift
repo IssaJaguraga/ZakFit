@@ -1,4 +1,5 @@
 import SwiftUI
+import Charts
 
 struct HistoryView: View {
     @State private var viewModel = HistoryViewModel()
@@ -64,6 +65,8 @@ struct HistoryView: View {
                         if history.days.isEmpty {
                             Text("Aucune donnée sur cette période.")
                                 .foregroundStyle(.secondary)
+                        } else {
+                            caloriesChart(history)
                         }
 
                         ForEach(history.days.reversed()) { day in
@@ -111,6 +114,32 @@ struct HistoryView: View {
             Text(label)
                 .font(.caption)
         }
+    }
+
+    private func caloriesChart(_ history: History) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Calories par jour")
+                .font(.headline)
+            Chart(history.days) { day in
+                let date = Date(dayText: day.date) ?? Date()
+                BarMark(
+                    x: .value("Jour", date, unit: .day),
+                    y: .value("Calories", day.caloriesConsumed)
+                )
+                .foregroundStyle(by: .value("Type", "Consommées"))
+                .position(by: .value("Type", "Consommées"))
+                BarMark(
+                    x: .value("Jour", date, unit: .day),
+                    y: .value("Calories", day.caloriesBurned)
+                )
+                .foregroundStyle(by: .value("Type", "Brûlées"))
+                .position(by: .value("Type", "Brûlées"))
+            }
+            .chartForegroundStyleScale(["Consommées": Color.accentColor, "Brûlées": Color.gray])
+            .frame(height: 200)
+            .environment(\.locale, Locale(identifier: "fr_FR"))
+        }
+        .cardStyle()
     }
 }
 
