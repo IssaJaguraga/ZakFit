@@ -10,7 +10,7 @@ struct DashboardView: View {
                     .font(.largeTitle)
                     .bold()
                     .foregroundStyle(.titleGray)
-                Text(Date().longText)
+                Text(Date().fullDateText)
                     .foregroundStyle(.secondary)
 
                 if let error = viewModel.errorMessage {
