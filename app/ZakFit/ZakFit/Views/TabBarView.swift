@@ -7,7 +7,7 @@ struct TabBarView: View {
                 DashboardView()
             }
             Tab("Repas", systemImage: "fork.knife") {
-                Text("Repas")
+                MealsView()
             }
             Tab("Activités", systemImage: "figure.run") {
                 Text("Activités")

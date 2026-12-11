@@ -5,8 +5,13 @@ extension Date {
         formatted(Date.ISO8601FormatStyle(timeZone: .current).year().month().day())
     }
 
-    var longText: String {
+    var fullDateText: String {
         let text = formatted(.dateTime.weekday(.wide).day().month(.wide).year().locale(Locale(identifier: "fr_FR")))
+        return text.prefix(1).uppercased() + text.dropFirst()
+    }
+    
+    var shortDateText: String {
+        let text = formatted(.dateTime.weekday(.abbreviated).day().month(.wide).year().locale(Locale(identifier: "fr_FR")))
         return text.prefix(1).uppercased() + text.dropFirst()
     }
 }
