@@ -13,7 +13,7 @@ struct TabBarView: View {
                 ActivitiesView()
             }
             Tab("Historique", systemImage: "clock") {
-                Text("Historique")
+                HistoryView()
             }
             Tab("Profil", systemImage: "person.crop.circle") {
                 ProfileView()
