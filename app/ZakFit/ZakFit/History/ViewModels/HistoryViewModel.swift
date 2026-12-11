@@ -37,6 +37,7 @@ final class HistoryViewModel {
     func move(by direction: Int) async {
         let shift = direction * periodDays
         let newToDate = Calendar.current.date(byAdding: .day, value: shift, to: toDate) ?? toDate
+        // On ne peut pas avancer après aujourd'hui
         if newToDate > Date() {
             await selectPeriod(days: periodDays)
             return

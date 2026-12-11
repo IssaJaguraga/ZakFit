@@ -31,6 +31,7 @@ final class LoginViewModel {
             let response: TokenResponse = try await APIService.request("POST", "/auth/login", body: LoginRequest(email: email, password: password))
             SessionViewModel.shared.login(token: response.token)
         } catch let error as APIError {
+            // Met l'email en rouge sans texte, le message s'affiche sous le mot de passe
             emailError = ""
             passwordError = error.message
         } catch {

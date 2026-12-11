@@ -2,6 +2,7 @@ import Foundation
 import UserNotifications
 
 struct NotificationService {
+    // Programme un rappel chaque jour à l'heure choisie dans le profil
     static func scheduleDailyReminder(at time: Date) async {
         let center = UNUserNotificationCenter.current()
         guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else {

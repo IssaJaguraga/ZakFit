@@ -4,6 +4,7 @@ import UserNotifications
 
 @Observable
 final class SessionViewModel {
+    // Une seule instance pour toute l'app, pour pouvoir déconnecter l'utilisateur depuis n'importe où
     static let shared = SessionViewModel()
 
     var isLoggedIn = KeychainService.read() != nil

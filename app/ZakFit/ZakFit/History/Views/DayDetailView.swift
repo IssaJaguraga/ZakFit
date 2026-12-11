@@ -3,6 +3,7 @@ import SwiftUI
 struct DayDetailView: View {
     @State private var viewModel: DayDetailViewModel
 
+    // On reçoit la date du jour choisi dans l'historique
     init(date: String) {
         _viewModel = State(initialValue: DayDetailViewModel(date: date))
     }

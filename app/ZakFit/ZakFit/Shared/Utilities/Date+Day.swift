@@ -1,6 +1,7 @@
 import Foundation
 
 extension Date {
+    // Date au format attendu par l'API, à l'heure du téléphone
     var dayText: String {
         formatted(Date.ISO8601FormatStyle(timeZone: .current).year().month().day())
     }
