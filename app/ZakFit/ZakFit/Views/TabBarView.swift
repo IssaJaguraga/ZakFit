@@ -16,9 +16,7 @@ struct TabBarView: View {
                 Text("Historique")
             }
             Tab("Profil", systemImage: "person.crop.circle") {
-                Button("Se déconnecter") {
-                    SessionViewModel.shared.logout()
-                }
+                ProfileView()
             }
         }
     }
