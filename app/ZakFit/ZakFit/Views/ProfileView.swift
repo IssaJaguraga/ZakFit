@@ -15,7 +15,7 @@ struct ProfileView: View {
                         .autocorrectionDisabled()
                     Toggle("Date de naissance", isOn: $viewModel.hasBirthdate)
                     if viewModel.hasBirthdate {
-                        DatePicker("Née le", selection: $viewModel.birthdate, in: ...Date(), displayedComponents: .date)
+                        DatePicker("Date", selection: $viewModel.birthdate, in: ...Date(), displayedComponents: .date)
                     }
                     Picker("Sexe", selection: $viewModel.gender) {
                         Text("Non renseigné").tag("")

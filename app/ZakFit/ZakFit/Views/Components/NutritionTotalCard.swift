@@ -9,10 +9,10 @@ struct NutritionTotalCard: View {
             Text(title)
                 .font(.headline)
             HStack {
-                value("\(Int(nutrition.calories))", label: "kcal", highlighted: true)
-                value("\(Int(nutrition.proteins)) g", label: "Protéines")
-                value("\(Int(nutrition.carbs)) g", label: "Glucides")
-                value("\(Int(nutrition.fats)) g", label: "Lipides")
+                value("\(Int(nutrition.calories.rounded()))", label: "kcal", highlighted: true)
+                value("\(Int(nutrition.proteins.rounded())) g", label: "Protéines")
+                value("\(Int(nutrition.carbs.rounded())) g", label: "Glucides")
+                value("\(Int(nutrition.fats.rounded())) g", label: "Lipides")
             }
         }
         .foregroundStyle(.titleGray)

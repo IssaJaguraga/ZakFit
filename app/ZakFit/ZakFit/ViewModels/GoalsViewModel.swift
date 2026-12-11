@@ -30,9 +30,9 @@ final class GoalsViewModel {
             } else {
                 dailyCalories = goal.dailyCalories.map { String($0) } ?? ""
             }
-            proteins = goal.proteins.map { String($0) } ?? ""
-            carbs = goal.carbs.map { String($0) } ?? ""
-            fats = goal.fats.map { String($0) } ?? ""
+            proteins = goal.proteins.map { String(format: "%g", $0) } ?? ""
+            carbs = goal.carbs.map { String(format: "%g", $0) } ?? ""
+            fats = goal.fats.map { String(format: "%g", $0) } ?? ""
             weeklySessions = goal.weeklySessions.map { String($0) } ?? ""
             caloriesBurned = goal.caloriesBurned.map { String($0) } ?? ""
             dailyMinutes = goal.dailyMinutes.map { String($0) } ?? ""

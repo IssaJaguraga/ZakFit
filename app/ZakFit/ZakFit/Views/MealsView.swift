@@ -97,7 +97,7 @@ struct MealsView: View {
                 Text(viewModel.label(meal.type))
                     .font(.headline)
                 Spacer()
-                Text("\(Int(meal.total.calories)) kcal")
+                Text("\(Int(meal.total.calories.rounded())) kcal")
             }
             Text(macrosText(meal.total))
                 .font(.caption)
@@ -109,7 +109,7 @@ struct MealsView: View {
                         HStack {
                             Text("\(food.name) · \(food.quantity.formatted()) \(food.unit)")
                             Spacer()
-                            Text("\(Int(food.nutrition.calories)) kcal")
+                            Text("\(Int(food.nutrition.calories.rounded())) kcal")
                         }
                         .font(.subheadline)
                         Text(macrosText(food.nutrition))
@@ -133,11 +133,8 @@ struct MealsView: View {
         .cardStyle()
     }
 
-
-
-
     private func macrosText(_ nutrition: Nutrition) -> String {
-        "Prot. \(Int(nutrition.proteins)) g · Gluc. \(Int(nutrition.carbs)) g · Lip. \(Int(nutrition.fats)) g"
+        "Prot. \(Int(nutrition.proteins.rounded())) g · Gluc. \(Int(nutrition.carbs.rounded())) g · Lip. \(Int(nutrition.fats.rounded())) g"
     }
 }
 

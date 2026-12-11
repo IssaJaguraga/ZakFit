@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import UserNotifications
 
 @Observable
 final class SessionViewModel {
@@ -14,6 +15,7 @@ final class SessionViewModel {
 
     func logout() {
         KeychainService.delete()
+        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
         isLoggedIn = false
     }
 }

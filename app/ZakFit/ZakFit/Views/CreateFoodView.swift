@@ -19,6 +19,7 @@ struct CreateFoodView: View {
                     .foregroundStyle(.titleGray)
 
                 InputField(icon: "fork.knife", placeholder: "Nom de l'aliment", text: $viewModel.name)
+                    .keyboardType(.default)
 
                 Text("Valeurs pour 100 g")
                     .font(.headline)

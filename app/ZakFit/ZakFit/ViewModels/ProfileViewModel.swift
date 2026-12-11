@@ -38,7 +38,7 @@ final class ProfileViewModel {
             }
             gender = profile.gender ?? ""
             height = profile.height.map { String($0) } ?? ""
-            weight = profile.weight.map { String($0) } ?? ""
+            weight = profile.weight.map { String(format: "%g", $0) } ?? ""
             healthGoal = profile.healthGoal ?? ""
             activityLevel = profile.activityLevel ?? ""
             reminderTime = date(fromTime: profile.reminderTime)
